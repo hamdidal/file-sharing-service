@@ -6,7 +6,6 @@ import (
 	"time"
 )
 
-// SecurityHeaders adds security headers to responses
 func SecurityHeaders(next http.Handler) http.Handler {
 	return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		w.Header().Set("X-Content-Type-Options", "nosniff")
@@ -15,7 +14,6 @@ func SecurityHeaders(next http.Handler) http.Handler {
 		w.Header().Set("Referrer-Policy", "strict-origin-when-cross-origin")
 		w.Header().Set("Permissions-Policy", "geolocation=(), microphone=(), camera=()")
 		
-		// CSP header
 		csp := "default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self'"
 		w.Header().Set("Content-Security-Policy", csp)
 		
@@ -23,7 +21,6 @@ func SecurityHeaders(next http.Handler) http.Handler {
 	})
 }
 
-// CacheControl sets cache control headers
 func CacheControl(next http.Handler) http.Handler {
 	return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		w.Header().Set("Cache-Control", "no-cache, no-store, must-revalidate")
@@ -33,14 +30,12 @@ func CacheControl(next http.Handler) http.Handler {
 	})
 }
 
-// RequestLogger logs HTTP requests
 func RequestLogger(next http.Handler) http.Handler {
 	return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		start := time.Now()
 		next.ServeHTTP(w, r)
 		duration := time.Since(start)
 		
-		// Simple logging (can be enhanced with proper logger)
 		log.Printf("%s %s %s - %v", r.Method, r.RequestURI, r.RemoteAddr, duration)
 	})
 }

@@ -49,7 +49,6 @@ func (r *SimpleFileRepository) GetByToken(token string) (*models.File, error) {
 	file.UploadDate = uploadDate
 	file.ExpiryDate = expiryDate
 	
-	// Check if file is expired
 	if file.ExpiryDate.Before(time.Now()) {
 		return nil, fmt.Errorf("file expired")
 	}
@@ -70,7 +69,6 @@ func (r *SimpleFileRepository) DeleteExpired() error {
 }
 
 func (r *SimpleFileRepository) DeleteOldFiles() error {
-	// Delete files older than 24 hours (to clean up storage)
 	cutoff := time.Now().Add(-24 * time.Hour)
 	query := `DELETE FROM files WHERE expiry_date < ?`
 	_, err := r.db.DB.Exec(query, cutoff)

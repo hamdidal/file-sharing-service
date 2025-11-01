@@ -35,7 +35,6 @@ func (i *IPRateLimiter) getLimiter(ip string) *rate.Limiter {
 	return limiter
 }
 
-// RateLimitHTTP returns a middleware that rate limits HTTP requests
 func RateLimitHTTP(rps int, burst int) func(next http.Handler) http.Handler {
 	limiter := NewIPRateLimiter(rps, burst)
 	

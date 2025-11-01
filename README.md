@@ -370,27 +370,27 @@ The frontend uses Vite configuration (`vite.config.ts`):
 
 ### Backend Dependencies
 ```go
-github.com/go-chi/chi/v5        // HTTP router
-github.com/go-chi/cors          // CORS middleware
-github.com/google/uuid          // UUID generation
-golang.org/x/time               // Rate limiting
-modernc.org/sqlite              // SQLite driver
+github.com/go-chi/chi/v5        
+github.com/go-chi/cors          
+github.com/google/uuid        
+golang.org/x/time               
+modernc.org/sqlite             
 ```
 
 ### Frontend Dependencies
 ```json
 {
   "dependencies": {
-  "qrcode-generator": "^1.5.2"    // QR code generation
+  "qrcode-generator": "^1.5.2"    
 },
 "devDependencies": {
-  "@types/node": "^20.10.5",           // Node.js types
-  "autoprefixer": "^10.4.16",          // CSS autoprefixer
-  "postcss": "^8.4.32",                // CSS processor
-  "prettier": "^3.6.2",                // Code formatter
-  "tailwindcss": "^3.4.0",             // CSS framework
-  "typescript": "^5.0.0",               // TypeScript compiler
-  "vite": "^5.0.0"                     // Build tool
+  "@types/node": "^20.10.5",          
+  "autoprefixer": "^10.4.16",        
+  "postcss": "^8.4.32",              
+  "prettier": "^3.6.2",            
+  "tailwindcss": "^3.4.0",           
+  "typescript": "^5.0.0",               
+  "vite": "^5.0.0"                  
 }
 }
 ```
@@ -453,4 +453,3 @@ For issues, questions, or contributions, please open an issue on the GitHub repo
 ---
 
 Made with ❤️ using Go and TypeScript
-# file-transfer

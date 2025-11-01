@@ -28,7 +28,6 @@ export class DownloadPage {
     try {
       this.showLoading();
       const response = await this.apiClient.getDownloadInfo(cleanToken);
-      // Ensure loading is hidden before showing file info
       this.container.innerHTML = "";
       this.showFileInfo(response, cleanToken);
     } catch (error) {
@@ -142,7 +141,6 @@ export class DownloadPage {
       });
     }
 
-    // Back to upload button
     const backToUploadBtn = document.getElementById("back-to-upload-btn");
     if (backToUploadBtn) {
       backToUploadBtn.addEventListener("click", () => {

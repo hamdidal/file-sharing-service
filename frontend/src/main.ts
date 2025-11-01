@@ -22,7 +22,6 @@ class App {
       try {
         pathToken = decodeURIComponent(pathToken);
       } catch (e) {
-        // Invalid token, ignore
       }
     }
 
@@ -33,7 +32,6 @@ class App {
       try {
         queryToken = decodeURIComponent(queryToken);
       } catch (e) {
-        // Invalid token, ignore
       }
     }
 
@@ -53,7 +51,6 @@ class App {
         try {
           pathToken = decodeURIComponent(pathToken);
         } catch (e) {
-          // Invalid token, ignore
         }
       }
 
@@ -64,7 +61,6 @@ class App {
         try {
           queryToken = decodeURIComponent(queryToken);
         } catch (e) {
-          // Invalid token, ignore
         }
       }
 

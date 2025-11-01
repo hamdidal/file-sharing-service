@@ -27,22 +27,19 @@ func (h *SimpleFileHandler) getFrontendHost(r *http.Request) string {
 	return "http://localhost:3000"
 }
 
-func (h *SimpleFileHandler) Upload(w http.ResponseWriter, r *http.Request) {
-	// Parse multipart form
-	err := r.ParseMultipartForm(1024 * 1024 * 100) // 100MB max memory
+func (h *SimpleFileHandler) Upload(w http.ResponseWriter, r *http.Request) {		
+	err := r.ParseMultipartForm(1024 * 1024 * 100)
 	if err != nil {
 		http.Error(w, "failed to parse form: "+err.Error(), http.StatusBadRequest)
 		return
 	}
 
-	// Get file from form
 	fileHeader := r.MultipartForm.File["file"]
 	if len(fileHeader) == 0 {
 		http.Error(w, "no file provided", http.StatusBadRequest)
 		return
 	}
 
-	// Upload file
 	uploadedFile, err := h.service.UploadFile(fileHeader[0])
 	if err != nil {
 		http.Error(w, "failed to upload file: "+err.Error(), http.StatusInternalServerError)

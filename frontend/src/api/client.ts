@@ -22,7 +22,6 @@ export class ApiClient {
     return new Promise((resolve, reject) => {
       const xhr = new XMLHttpRequest();
 
-      // Track upload progress
       if (onProgress) {
         xhr.upload.addEventListener("progress", (e) => {
           if (e.lengthComputable) {
@@ -138,7 +137,6 @@ export class ApiClient {
         try {
           filename = decodeURIComponent(filename);
         } catch (e) {
-          // Keep original if decode fails
         }
       }
     }

@@ -2,7 +2,6 @@ package models
 
 import "time"
 
-// File represents a temporary file in the system
 type File struct {
 	ID            string    `json:"id" db:"id"`
 	Token         string    `json:"token" db:"token"`
@@ -17,7 +16,6 @@ type File struct {
 	IsActive      bool      `json:"is_active" db:"is_active"`
 }
 
-// FileInfo is the public file information returned to clients
 type FileInfo struct {
 	ID            string    `json:"id"`
 	Token         string    `json:"token"`
@@ -30,7 +28,6 @@ type FileInfo struct {
 	ExpiresIn     string    `json:"expiresIn,omitempty"`
 }
 
-// UploadResponse represents the response after successful file upload (prompt format)
 type UploadResponse struct {
 	Success bool `json:"success"`
 	Data    struct {
@@ -42,7 +39,6 @@ type UploadResponse struct {
 	} `json:"data"`
 }
 
-// DownloadResponse represents file info response for download endpoint
 type DownloadResponse struct {
 	Success bool `json:"success"`
 	Data    struct {

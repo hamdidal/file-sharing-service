@@ -26,10 +26,10 @@ func Load() *Config {
 		Port:               getEnv("PORT", "8080"),
 		DatabasePath:       getEnv("DATABASE_PATH", "./data/files.db"),
 		UploadPath:         getEnv("UPLOAD_PATH", "./uploads"),
-		MaxFileSize:        int64(getEnvAsInt("MAX_FILE_SIZE", 100*1024*1024)), // 100MB
+		MaxFileSize:        int64(getEnvAsInt("MAX_FILE_SIZE", 100*1024*1024)),
 		AllowedMimeTypes:   mimeTypes,
-		RateLimitPerMinute: getEnvAsInt("RATE_LIMIT_PER_MINUTE", 60), // 60 requests per minute
-		DefaultExpiryHours: getEnvAsInt("DEFAULT_EXPIRY_HOURS", 2),   // 2 hours default
+		RateLimitPerMinute: getEnvAsInt("RATE_LIMIT_PER_MINUTE", 60),
+		DefaultExpiryHours: getEnvAsInt("DEFAULT_EXPIRY_HOURS", 2),
 		ServerHost:         getEnv("SERVER_HOST", "http://localhost:8080"),
 		FrontendHost:       getEnv("FRONTEND_HOST", "http://localhost:3000"),
 	}

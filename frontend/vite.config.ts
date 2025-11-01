@@ -9,21 +9,17 @@ export default defineConfig({
         changeOrigin: true,
       },
     },
-    // Fallback to index.html for SPA routing
     fs: {
       strict: false,
     },
   },
-  // Build configuration
   build: {
     rollupOptions: {
       input: {
         main: './index.html',
       },
     },
-    // Fallback for client-side routing in production
     outDir: 'dist',
   },
-  // Base path for deployment
   base: '/',
 });

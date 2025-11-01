@@ -63,7 +63,6 @@ export class FileUploader {
       }
     });
 
-    // Drag and drop
     this.dropZone.addEventListener("dragover", (e) => {
       e.preventDefault();
       e.stopPropagation();
@@ -139,8 +138,6 @@ export class FileUploader {
     const cancelBtn = document.getElementById("cancel-upload");
     if (cancelBtn) {
       cancelBtn.addEventListener("click", () => {
-        // Upload cancellation would need to be handled via AbortController
-        // For now, just reset the UI
         this.render();
       });
     }
@@ -162,13 +159,11 @@ export class FileUploader {
     const resultContainer = document.getElementById("upload-result")!;
     resultContainer.style.display = "block";
 
-    // Generate QR code
     const qrCodeDataUrl = await generateQRCodeAdvanced(
       response.data.downloadUrl,
       200
     );
 
-    // Start countdown timer
     const countdownTimer = new CountdownTimer(
       response.data.expiresAt,
       (result) => {
@@ -229,7 +224,6 @@ export class FileUploader {
       </div>
     `;
 
-    // Copy link functionality
     const copyBtn = document.getElementById("copy-link-btn");
     const downloadLinkInput = document.getElementById(
       "download-link"
@@ -270,7 +264,6 @@ export class FileUploader {
       });
     }
 
-    // New upload button
     const newUploadBtn = document.getElementById("new-upload-btn");
     if (newUploadBtn) {
       newUploadBtn.addEventListener("click", () => {
@@ -280,7 +273,6 @@ export class FileUploader {
       });
     }
 
-    // Hide upload zone
     this.dropZone.style.display = "none";
   }
 
